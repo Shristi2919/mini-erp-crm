@@ -231,14 +231,14 @@ export const updateProduct = async (
         id,
       },
       data: {
-        name,
-        sku,
-        category,
-        unitPrice,
-        currentStock,
-        minStockAlert,
-        warehouse,
-      },
+    ...(name && { name }),
+    ...(sku && { sku }),
+    ...(category && { category }),
+    ...(unitPrice !== undefined && { unitPrice }),
+    ...(currentStock !== undefined && { currentStock }),
+    ...(minStockAlert !== undefined && { minStockAlert }),
+    ...(warehouse && { warehouse }),
+},
     });
 
     return res.status(200).json({
